@@ -14,6 +14,7 @@ const KIND_LABEL: Record<Reminder['kind'], string> = {
   class: 'Class',
   exam: 'Exam',
   deadline: 'Deadline',
+  event: 'Event',
 }
 
 export function ReminderPanel({ reminders, courses, onClose }: ReminderPanelProps) {

@@ -69,7 +69,8 @@ export function Drawer({
   children,
   side = 'left',
   dark = false,
-}: OverlayProps & { side?: 'left' | 'right'; dark?: boolean }) {
+  wide = false,
+}: OverlayProps & { side?: 'left' | 'right'; dark?: boolean; wide?: boolean }) {
   const ref = useOverlay(open, onClose)
   if (!open) return null
   return createPortal(
@@ -82,13 +83,13 @@ export function Drawer({
         aria-label={title}
         tabIndex={-1}
         className={
-          `absolute top-0 bottom-0 ${side === 'left' ? 'left-0' : 'right-0'} w-[86%] max-w-[320px] ` +
-          `${dark ? 'bg-walnut text-on-walnut' : 'bg-surface text-ink'} shadow-overlay flex flex-col focus:outline-none`
+          `absolute top-0 bottom-0 ${side === 'left' ? 'left-0' : 'right-0'} ${wide ? 'w-[92%] max-w-[440px]' : 'w-[86%] max-w-[320px]'} ` +
+          `${dark ? 'bg-walnut text-on-walnut' : 'bg-surface text-ink border-l border-border-strong'} shadow-overlay flex flex-col focus:outline-none`
         }
       >
         <button
           onClick={onClose}
-          className={`absolute top-3 right-3 p-1.5 ${dark ? 'text-on-walnut-muted hover:text-on-walnut' : 'text-ink-muted'}`}
+          className={`absolute top-3 right-3 z-10 p-1.5 ${dark ? 'text-on-walnut-muted hover:text-on-walnut' : 'text-ink-muted hover:text-ink'}`}
           aria-label="Close"
         >
           <X size={20} />

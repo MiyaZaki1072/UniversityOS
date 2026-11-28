@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookOpenText,
+  CalendarClock,
   CalendarDays,
   ClipboardList,
   FolderSearch,
@@ -33,6 +34,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { code: '01', label: 'Dashboard', title: "Today's Briefing", path: '/', icon: LayoutDashboard },
       { code: '02', label: 'Calendar', title: 'Temporal Scheduling', path: '/calendar', icon: CalendarDays },
+      { code: '12', label: 'Timetable', title: 'Class Timetable', path: '/timetable', icon: CalendarClock },
       { code: '03', label: 'Courses', title: 'Academic Records', path: '/courses', icon: BookOpenText },
       { code: '04', label: 'Gradebook', title: 'Academic Ledger', path: '/gradebook', icon: NotebookPen },
       { code: '10', label: 'Transcript', title: 'Transcript', path: '/semesters', icon: GraduationCap },
