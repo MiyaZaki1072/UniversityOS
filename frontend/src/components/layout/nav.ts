@@ -10,6 +10,7 @@ import {
   NotebookPen,
   Settings,
   Timer,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -44,6 +45,7 @@ export const navGroups: NavGroup[] = [
       { code: '05', label: 'Tasks', title: 'Work Queue', path: '/tasks', icon: ClipboardList },
       { code: '06', label: 'Habits', title: 'Daily Protocol', path: '/habits', icon: ListChecks },
       { code: '07', label: 'Study Sessions', title: 'Activity Log', path: '/study', icon: Timer },
+      { code: '11', label: 'Money', title: 'Treasury Ledger', path: '/money', icon: Wallet },
     ],
   },
   {

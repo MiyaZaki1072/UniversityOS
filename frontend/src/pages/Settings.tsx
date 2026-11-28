@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { Button } from '../components/ui/Button'
 import { FormField } from '../components/ui/FormField'
 import { PageHeader, RecordCard, SectionHeader } from '../components/ui/Panels'
+import { ApiKeysCard } from '../components/settings/ApiKeysCard'
 import { CalendarFeedCard } from '../components/settings/CalendarFeedCard'
 import { ReminderSettingsCard } from '../components/settings/ReminderSettingsCard'
 import { DATA_MODE } from '../lib/api'
@@ -140,6 +141,7 @@ export function SettingsPage() {
 
         <ReminderSettingsCard />
         {server && <CalendarFeedCard />}
+        <ApiKeysCard />
 
         <RecordCard className="lg:col-span-2">
           <SectionHeader index="03" title="Danger zone" />

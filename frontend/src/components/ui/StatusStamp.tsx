@@ -10,6 +10,10 @@ export type StampStatus =
   | 'DUE TODAY'
   | 'EXAM'
   | 'QUIZ'
+  | 'OVER BUDGET'
+  | 'ACTIVE'
+  | 'PAUSED'
+  | 'ARCHIVED'
 
 const tone: Record<StampStatus, string> = {
   PENDING: 'text-ink-muted border-border-strong',
@@ -23,6 +27,10 @@ const tone: Record<StampStatus, string> = {
   PROJECTED: 'text-mustard-ink border-mustard border-dashed',
   EXAM: 'text-accent-strong border-accent',
   QUIZ: 'text-mustard-ink border-mustard',
+  'OVER BUDGET': 'text-accent-strong border-accent',
+  ACTIVE: 'text-sage-ink border-sage',
+  PAUSED: 'text-ink-muted border-border-strong',
+  ARCHIVED: 'text-ink-muted border-border-strong border-dashed',
 }
 
 interface StatusStampProps {
