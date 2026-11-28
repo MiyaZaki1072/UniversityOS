@@ -61,7 +61,7 @@ export function SidebarContent({ semester, today, onNavigate }: SidebarContentPr
         <div className="flex items-center gap-3 text-on-walnut">
           <Emblem size={38} />
           <div className="leading-tight">
-            <div className="font-display text-[17px] font-semibold tracking-[0.14em]">UNIVERSITY OS</div>
+            <div className="font-display text-[17px] font-semibold tracking-[0.14em]">LIFEOS</div>
             <div className="font-mono text-[9.5px] tracking-[0.16em] text-on-walnut-muted mt-0.5">
               ACADEMIC RECORDS DIVISION
             </div>

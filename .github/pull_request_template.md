@@ -26,7 +26,7 @@ npm run build →
 
 ## Spec questions
 
-<!-- Anything unclear in docs/university-os-spec.md and the reading you chose. "None" is fine. -->
+<!-- Anything unclear in docs/lifeos-spec.md and the reading you chose. "None" is fine. -->
 
 ## Not done / out of scope
 

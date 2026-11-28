@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { Button } from '../components/ui/Button'
 import { FormField } from '../components/ui/FormField'
 import { PageHeader, RecordCard, SectionHeader } from '../components/ui/Panels'
+import { ApiKeysCard } from '../components/settings/ApiKeysCard'
 import { CalendarFeedCard } from '../components/settings/CalendarFeedCard'
 import { ReminderSettingsCard } from '../components/settings/ReminderSettingsCard'
 import { DATA_MODE } from '../lib/api'
@@ -37,7 +38,7 @@ export function SettingsPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `university-os-backup-${todayKey()}.json`
+    a.download = `lifeos-backup-${todayKey()}.json`
     a.click()
     URL.revokeObjectURL(url)
     setBackupMsg({ ok: true, text: 'Backup downloaded.' })
@@ -49,7 +50,7 @@ export function SettingsPage() {
     if (!file) return
     try {
       const parsed: unknown = JSON.parse(await file.text())
-      if (!isLocalDb(parsed)) throw new Error('This is not a University OS backup file.')
+      if (!isLocalDb(parsed)) throw new Error('This is not a LifeOS backup file.')
       if (!window.confirm(`Replace everything on this device with the backup (${parsed.courses.length} courses, ${parsed.tasks.length} tasks)?`)) return
       replaceDb(normalizeDb(parsed))
       setBackupMsg({ ok: true, text: 'Backup restored.' })
@@ -140,6 +141,7 @@ export function SettingsPage() {
 
         <ReminderSettingsCard />
         {server && <CalendarFeedCard />}
+        <ApiKeysCard />
 
         <RecordCard className="lg:col-span-2">
           <SectionHeader index="03" title="Danger zone" />

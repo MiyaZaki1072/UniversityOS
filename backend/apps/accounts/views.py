@@ -1,14 +1,19 @@
 """Session authentication endpoints (spec §12.1). There is no registration endpoint."""
 
 from django.contrib.auth import authenticate, login, logout
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import serializers, status
+from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from .models import ApiKey
+from .serializers import ApiKeyCreatedSerializer, ApiKeySerializer
 
 DEFAULT_TIMEZONE = "Asia/Bangkok"
 
@@ -82,3 +87,41 @@ class MeView(APIView):
     @extend_schema(summary="Current user", responses={200: MeSerializer})
     def get(self, request: Request) -> Response:
         return Response(me_payload(request.user))
+
+
+# --- API keys (session only; a key can never manage keys) ------------------------------------
+
+
+class ApiKeyListCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(summary="List API keys", responses={200: ApiKeySerializer(many=True)})
+    def get(self, request: Request) -> Response:
+        keys = ApiKey.objects.filter(user=request.user, revoked_at__isnull=True)
+        return Response(ApiKeySerializer(keys, many=True).data)
+
+    @extend_schema(
+        summary="Create an API key (the key is returned only once)",
+        request=ApiKeySerializer,
+        responses={201: ApiKeyCreatedSerializer},
+    )
+    def post(self, request: Request) -> Response:
+        s = ApiKeySerializer(data=request.data, context={"request": request})
+        s.is_valid(raise_exception=True)
+        key, token = ApiKey.issue(request.user, s.validated_data["name"], ["finance"])
+        data = ApiKeySerializer(key).data
+        data["token"] = token
+        return Response(data, status=status.HTTP_201_CREATED)
+
+
+class ApiKeyRevokeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(summary="Revoke an API key", responses={204: None})
+    def delete(self, request: Request, pk: int) -> Response:
+        key = ApiKey.objects.filter(user=request.user, pk=pk, revoked_at__isnull=True).first()
+        if key is None:
+            raise NotFound()
+        key.revoked_at = timezone.now()
+        key.save(update_fields=["revoked_at"])
+        return Response(status=status.HTTP_204_NO_CONTENT)

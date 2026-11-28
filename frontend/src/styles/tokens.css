@@ -1,5 +1,5 @@
 /*
- * University OS — design tokens
+ * LifeOS — design tokens
  * One theme: deep TVA browns lit by warm amber, with orange and mustard accents.
  * Every color, font, radius and shadow in the app comes from here.
  */
@@ -37,6 +37,12 @@
 
   --color-danger: #e98b70;
   --color-danger-wash: #3e1f18;
+
+  /* ---------- Category / palette swatches (matching COURSE_COLORS) ---------- */
+  --color-teal: #6f8a86;
+  --color-rust: #a2574a;
+  --color-ochre: #b88a5c;
+  --color-plum: #7d6a9a;
 
   /* ---------- Consoles (sidebar, exam panel) — the darkest wood ---------- */
   --color-walnut: #130d09;

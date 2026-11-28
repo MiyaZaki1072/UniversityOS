@@ -4,6 +4,7 @@ The planner is user-supplied JSON, so every field is checked and bad entries are
 instead of failing the whole feed.
 """
 
+from collections.abc import Iterable
 from datetime import date, datetime, time, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -12,7 +13,7 @@ from icalendar import Calendar, Event
 
 TZ = ZoneInfo("Asia/Bangkok")
 UTC = ZoneInfo("UTC")
-UID_DOMAIN = "university-os"
+UID_DOMAIN = "lifeos"
 # Weekly classes without semester dates still need an end, so calendars don't repeat them forever.
 DEFAULT_WEEKS = 18
 
@@ -70,7 +71,7 @@ def _event(uid: str, summary: str, start: datetime, end: datetime, **extra: Any)
     return ev
 
 
-def build_calendar(data: Any, today: date | None = None) -> bytes:
+def build_calendar(data: Any, today: date | None = None, extra: Iterable = ()) -> bytes:
     data = _dict(data)
     today = today or datetime.now(tz=TZ).date()
     semester = _dict(data.get("semester"))
@@ -78,10 +79,10 @@ def build_calendar(data: Any, today: date | None = None) -> bytes:
     sem_end = _date(semester.get("end_date"))
 
     cal = Calendar()
-    cal.add("prodid", "-//University OS//Planner//EN")
+    cal.add("prodid", "-//LifeOS//Planner//EN")
     cal.add("version", "2.0")
     cal.add("calscale", "GREGORIAN")
-    cal.add("x-wr-calname", "University OS")
+    cal.add("x-wr-calname", "LifeOS")
     cal.add("x-wr-timezone", "Asia/Bangkok")
     cal.add("x-published-ttl", "PT1H")
 
@@ -155,4 +156,6 @@ def build_calendar(data: Any, today: date | None = None) -> bytes:
         code = codes.get(t.get("course_id"), "")
         cal.add_component(_event(f"task-{t.get('id')}", f"Due: {_label(code, title)}", due, due))
 
+    for component in extra:
+        cal.add_component(component)
     return cal.to_ical()

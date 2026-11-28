@@ -1,6 +1,6 @@
 # Import courses with AI
 
-Too lazy to type in a whole semester? Let an AI do it. You give any AI chat (ChatGPT, Claude, Gemini…) the prompt below plus your timetable or syllabus. It replies with a JSON file. You paste that into **Import with AI** in University OS, review it, and import.
+Too lazy to type in a whole semester? Let an AI do it. You give any AI chat (ChatGPT, Claude, Gemini…) the prompt below plus your timetable or syllabus. It replies with a JSON file. You paste that into **Import with AI** in LifeOS, review it, and import.
 
 Nothing is saved until you press **Import**, and every field is checked first.
 
@@ -8,7 +8,7 @@ Nothing is saved until you press **Import**, and every field is checked first.
 
 ## 1. How to use it
 
-1. In University OS, click **Import with AI** (on the briefing, or the **Import** icon in the header).
+1. In LifeOS, click **Import with AI** (on the briefing, or the **Import** icon in the header).
 2. Click **Copy prompt**.
 3. Open an AI chat and paste the prompt. Under the line *"Here is my information:"* attach or paste what you have:
    - a screenshot of your registration timetable,
@@ -16,8 +16,8 @@ Nothing is saved until you press **Import**, and every field is checked first.
    - the grading breakdown ("Homework 20%, Midterm 30%…"),
    - your scores so far, if you want them in the gradebook,
    - exam dates.
-4. Copy the AI's whole reply. Extra words or ```json fences around it are fine; University OS strips them.
-5. Back in University OS, click **I have the JSON**, paste it (or upload a `.json` file) and check the preview.
+4. Copy the AI's whole reply. Extra words or ```json fences around it are fine; LifeOS strips them.
+5. Back in LifeOS, click **I have the JSON**, paste it (or upload a `.json` file) and check the preview.
    - **Red** problems must be fixed first. Usually you can just tell the AI *"Fix this: …"* and paste the new reply.
    - **Yellow** notes are fine to import. Read them anyway.
    - **Questions from the AI** list things it wasn't sure about.
@@ -38,7 +38,7 @@ Nothing is saved until you press **Import**, and every field is checked first.
 The app's **Copy prompt** button copies exactly this text.
 
 ```text
-You are helping me fill in my university planner app, "University OS".
+You are helping me fill in my university planner app, "LifeOS".
 I will give you my timetable, syllabus, course outline, screenshots or notes. Read them and reply with ONE JSON object in the format below, so I can import it.
 
 RULES
@@ -56,7 +56,7 @@ RULES
 
 FORMAT (fields marked optional can be left out)
 {
-  "format": "university-os/v1",
+  "format": "lifeos/v1",
   "semester": {                              // optional
     "name": "Semester 2 / 2026",
     "academic_year": "2026/2027",            // optional
@@ -106,11 +106,11 @@ Here is my information:
 
 ---
 
-## 3. Format reference — `university-os/v1`
+## 3. Format reference — `lifeos/v1`
 
 | Field | Required | Notes |
 |---|---|---|
-| `format` | recommended | `"university-os/v1"` |
+| `format` | recommended | `"lifeos/v1"` (legacy `"university-os/v1"` files are still accepted) |
 | `semester` | no | Leave out to add courses to the current semester. |
 | `semester.name`, `start_date`, `end_date` | yes, if `semester` given | Dates `YYYY-MM-DD`; end ≥ start. |
 | `semester.academic_year`, `term` | no | |
@@ -143,7 +143,7 @@ Numbers may be written as numbers or strings (`40`, `"40"`, `"40%"`).
 
 ```json
 {
-  "format": "university-os/v1",
+  "format": "lifeos/v1",
   "semester": {
     "name": "Semester 2 / 2026",
     "academic_year": "2026/2027",

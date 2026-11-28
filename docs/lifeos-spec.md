@@ -1,4 +1,4 @@
-# University OS — Backend Architecture & API Specification
+# LifeOS — Backend Architecture & API Specification
 
 **Version:** 1.2  
 **Status:** Initial implementation specification  
@@ -16,7 +16,7 @@
 
 | # | Area | Change |
 |---|---|---|
-| 1 | Imports | New AI-assisted academic import: `POST /api/v1/imports/academic/` accepts a `university-os/v1` JSON file (Section 12.12). |
+| 1 | Imports | New AI-assisted academic import: `POST /api/v1/imports/academic/` accepts a `lifeos/v1` JSON file (legacy `university-os/v1` is still accepted) (Section 12.12). |
 | 2 | Dashboard | `/dashboard/summary/` now also returns `courses`, `habits.items`, `study.week_by_day`, `study.weekly_target_minutes`, semester dates and `grade_standing`, which the Dashboard screen needs (Section 12.11). |
 
 ### 1.1 (changes from 1.0)
@@ -35,7 +35,7 @@
 
 # 1. Project Overview
 
-University OS is a personal academic management application designed to organize university life in one centralized platform.
+LifeOS is a personal academic management application designed to organize university life in one centralized platform.
 
 It provides academic management, grade calculation, timetable management, university resources, personal productivity, and academic analytics.
 
@@ -1547,13 +1547,13 @@ Lets the user paste a JSON file written by an AI chat from their timetable or sy
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/imports/academic/` | Validate and import a `university-os/v1` file |
+| POST | `/imports/academic/` | Validate and import a `lifeos/v1` file |
 
 Request:
 
 ```json
 {
-  "config": { "format": "university-os/v1", "semester": { }, "courses": [ ] },
+  "config": { "format": "lifeos/v1", "semester": { }, "courses": [ ] },
   "make_active": true,
   "dry_run": false
 }
@@ -1700,7 +1700,7 @@ The following operations must be implemented in dedicated services.
 | `DashboardService` | `dashboard/services.py` | Aggregate dashboard information |
 | `HabitStatisticsService` | `habits/services.py` | Calculate habit consistency |
 | `StudyStatisticsService` | `study_sessions/services.py` | Calculate study durations and summaries |
-| `AcademicImportService` | `imports/services.py` | Validate and import AI-generated `university-os/v1` files |
+| `AcademicImportService` | `imports/services.py` | Validate and import AI-generated `lifeos/v1` files |
 
 Avoid recalculating and saving course grades in separate database columns every time an assessment changes.
 
@@ -1805,7 +1805,7 @@ Build the backend in the following order.
 - API tests.
 - Deployment testing.
 
-**Deliverable:** A usable first version of University OS.
+**Deliverable:** A usable first version of LifeOS.
 
 ---
 
@@ -1903,4 +1903,4 @@ The initial backend is considered complete when:
 - API documentation is available.
 - The application runs reliably through Docker Compose on ZimaOS.
 
-**Final architectural principle:** Keep University OS as a modular Django monolith for version 1. There is no need to introduce microservices, separate databases, or complicated distributed infrastructure for a personal university management application. A single Django backend and PostgreSQL database are more than sufficient for the initial requirements.
+**Final architectural principle:** Keep LifeOS as a modular Django monolith for version 1. There is no need to introduce microservices, separate databases, or complicated distributed infrastructure for a personal university management application. A single Django backend and PostgreSQL database are more than sufficient for the initial requirements.

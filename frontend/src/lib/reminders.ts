@@ -1,12 +1,16 @@
-/** Reminders: derived from planner data, shown in the bell and as browser notifications. */
+/** Reminders: derived from planner data and server calendar occurrences, shown in the bell and as browser notifications. */
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { DATA_MODE } from './api'
+import { CALENDAR_CHANGED_EVENT, listOccurrences } from './calendarApi'
+import type { CalendarOccurrence } from './calendarTypes'
+import { toTzIso } from './calendarUtils'
 import { formatTime } from './format'
 import { addDays, occurrencesBetween, todayKey, type LocalDB } from './localDb'
 
 export interface Reminder {
   id: string
   occurrenceId: string
-  kind: 'class' | 'exam' | 'deadline'
+  kind: 'class' | 'exam' | 'deadline' | 'event'
   title: string
   courseId: number | null
   /** When the thing starts or is due (ISO). */
@@ -16,10 +20,12 @@ export interface Reminder {
   location?: string | null
 }
 
-const FIRED_KEY = 'university-os:reminded'
-const SEEN_KEY = 'university-os:reminders-seen'
+const FIRED_KEY = 'lifeos:reminded'
+const SEEN_KEY = 'lifeos:reminders-seen'
 const KEEP = 200
 const TICK_MS = 30_000
+const CALENDAR_POLL_MS = 5 * 60_000
+const HAS_CALENDAR_API = DATA_MODE === 'server' || DATA_MODE === 'api'
 
 export function upcomingReminders(db: LocalDB, now: Date): Reminder[] {
   const s = db.settings.reminders
@@ -61,6 +67,33 @@ export function upcomingReminders(db: LocalDB, now: Date): Reminder[] {
   return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
 }
 
+export function calendarEventReminders(occurrences: CalendarOccurrence[], now: Date): Reminder[] {
+  const nowMs = now.getTime()
+  const out: Reminder[] = []
+  for (const occ of occurrences) {
+    if (!occ.reminders || occ.reminders.length === 0) continue
+    const startIso = occ.all_day ? toTzIso(occ.start, 0) : occ.start
+    const atMs = Date.parse(startIso)
+    if (Number.isNaN(atMs)) continue
+    for (const minutes of occ.reminders) {
+      if (!Number.isFinite(minutes) || minutes < 0) continue
+      const remindMs = atMs - minutes * 60_000
+      if (!(remindMs <= nowMs && nowMs < atMs)) continue
+      out.push({
+        id: `cal-${occ.event_id}@${occ.original_start}@${minutes}`,
+        occurrenceId: `cal-${occ.event_id}@${occ.original_start}`,
+        kind: 'event',
+        title: occ.title,
+        courseId: null,
+        at: startIso,
+        remindAt: new Date(remindMs).toISOString(),
+        location: occ.location || null,
+      })
+    }
+  }
+  return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+}
+
 function readIds(key: string): string[] {
   try {
     const raw = localStorage.getItem(key)
@@ -87,6 +120,9 @@ function bodyFor(r: Reminder, now: Date): string {
     const hours = Math.max(1, Math.round((Date.parse(r.at) - now.getTime()) / 3_600_000))
     return `Exam in ${hours} h`
   }
+  if (r.kind === 'event') {
+    return `Starts at ${formatTime(r.at)}${r.location ? ` · ${r.location}` : ''}`
+  }
   return `Due ${formatTime(r.at)}`
 }
 
@@ -98,6 +134,7 @@ export function useReminders(db: LocalDB) {
   const [now, setNow] = useState(() => new Date())
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>(currentPermission)
   const [seen, setSeen] = useState<string[]>(() => readIds(SEEN_KEY))
+  const [calOccurrences, setCalOccurrences] = useState<CalendarOccurrence[]>([])
 
   useEffect(() => {
     const tick = () => setNow(new Date())
@@ -115,9 +152,44 @@ export function useReminders(db: LocalDB) {
     }
   }, [])
 
+  // Fetch the next 24 h of personal calendar occurrences when connected to a server.
+  useEffect(() => {
+    if (!HAS_CALENDAR_API) return
+    let cancelled = false
+    const load = () => {
+      const from = todayKey()
+      const to = addDays(from, 2)
+      listOccurrences({ from, to })
+        .then((items) => {
+          if (!cancelled) setCalOccurrences(items)
+        })
+        .catch(() => {
+          /* offline or server unavailable: keep planner reminders working */
+        })
+    }
+    load()
+    const poll = window.setInterval(load, CALENDAR_POLL_MS)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener(CALENDAR_CHANGED_EVENT, load)
+    return () => {
+      cancelled = true
+      window.clearInterval(poll)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener(CALENDAR_CHANGED_EVENT, load)
+    }
+  }, [])
+
   const enabled = db.settings.reminders.enabled
   // The bell list always works; `enabled` only controls browser notifications.
-  const due = useMemo(() => upcomingReminders(db, now), [db, now])
+  const due = useMemo(() => {
+    const planner = upcomingReminders(db, now)
+    if (!HAS_CALENDAR_API || calOccurrences.length === 0) return planner
+    const events = calendarEventReminders(calOccurrences, now)
+    return [...planner, ...events].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+  }, [db, now, calOccurrences])
 
   useEffect(() => {
     if (!enabled || permission !== 'granted' || due.length === 0) return

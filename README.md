@@ -1,4 +1,4 @@
-# University OS
+# LifeOS
 
 A personal planner for university: your courses, weekly timetable, exams, tasks and grades in one place, with a dark, archive-style interface that works on a phone as well as a desktop.
 
@@ -164,6 +164,6 @@ API docs while the backend runs: `/api/docs/` (Swagger) and `/api/redoc/`.
 |---|---|
 | Install on ZimaOS, backups, updates | [`docs/DEPLOY_ZIMAOS.md`](docs/DEPLOY_ZIMAOS.md) |
 | Import format and the prompt | [`docs/AI_IMPORT_GUIDE.md`](docs/AI_IMPORT_GUIDE.md) |
-| Data model and API | [`docs/university-os-spec.md`](docs/university-os-spec.md) |
+| Data model and API | [`docs/lifeos-spec.md`](docs/lifeos-spec.md) |
 | Visual design | [`docs/design-direction.md`](docs/design-direction.md) |
 | Frontend structure and design rules | [`frontend/README.md`](frontend/README.md) |

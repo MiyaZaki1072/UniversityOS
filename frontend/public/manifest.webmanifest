@@ -1,6 +1,6 @@
 {
-  "name": "University OS",
-  "short_name": "University OS",
+  "name": "LifeOS",
+  "short_name": "LifeOS",
   "description": "Courses, timetable, grades, tasks, habits and study time in one planner.",
   "start_url": "./",
   "scope": "./",

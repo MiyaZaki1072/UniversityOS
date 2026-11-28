@@ -7,7 +7,7 @@ import { USER_TZ } from './format'
 import { COURSE_COLORS, suScale, type ImportPlan, type PlanBand } from './importConfig'
 import type { CourseRef, DashboardSummary, GradeStanding, Occurrence } from './types'
 
-export const STORAGE_KEY = 'university-os:v1'
+export const STORAGE_KEY = 'lifeos:v1'
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */

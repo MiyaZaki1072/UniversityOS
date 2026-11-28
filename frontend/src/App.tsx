@@ -3,11 +3,13 @@ import { AppShell } from './components/layout/AppShell'
 import { DATA_MODE } from './lib/api'
 import { AppDataProvider, useAppData } from './lib/store'
 import { AnalyticsPage } from './pages/Analytics'
+import { CalendarPage } from './pages/Calendar'
 import { CourseDetailPage, CoursesPage } from './pages/Courses'
 import { Dashboard } from './pages/Dashboard'
 import { GradebookCoursePage, GradebookPage } from './pages/Gradebook'
 import { HabitsPage } from './pages/Habits'
 import { LoginPage } from './pages/Login'
+import { MoneyPage } from './pages/Money'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { ResourcesPage } from './pages/Resources'
 import { SemestersPage } from './pages/Semesters'
@@ -36,7 +38,8 @@ function Gate() {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
-          <Route path="calendar" element={<TimetablePage />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="timetable" element={<TimetablePage />} />
           <Route path="courses" element={<CoursesPage />} />
           <Route path="courses/:id" element={<CourseDetailPage />} />
           <Route path="gradebook" element={<GradebookPage />} />
@@ -45,6 +48,7 @@ function Gate() {
           <Route path="tasks" element={<TasksPage />} />
           <Route path="habits" element={<HabitsPage />} />
           <Route path="study" element={<StudyPage />} />
+          <Route path="money" element={<MoneyPage />} />
           <Route path="resources" element={<ResourcesPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="settings" element={<SettingsPage />} />

@@ -36,7 +36,7 @@ export function TimetablePage() {
   return (
     <>
       <PageHeader
-        division="Division 02 · Temporal Scheduling"
+        division="Division 12 · Class Timetable"
         title="Timetable"
         subtitle={<span className="tabular">{range}</span>}
         aside={

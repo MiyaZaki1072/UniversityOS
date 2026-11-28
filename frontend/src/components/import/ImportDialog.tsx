@@ -215,7 +215,7 @@ export function ImportDialog() {
         <div className="flex flex-col gap-5">
           <ol className="grid sm:grid-cols-3 gap-3">
             {[
-              ['Copy the prompt', 'It tells the AI exactly what format University OS reads.'],
+              ['Copy the prompt', 'It tells the AI exactly what format LifeOS reads.'],
               ['Give it to any AI', 'Paste it into ChatGPT, Claude or Gemini, then attach your timetable screenshot, syllabus PDF or notes.'],
               ['Bring back the JSON', 'Copy the AI’s reply and paste it in the next step. You review everything before it’s saved.'],
             ].map(([t, b], i) => (
@@ -280,7 +280,7 @@ export function ImportDialog() {
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               rows={10}
-              placeholder={'Paste the whole reply here. Extra text or ```json fences around it are fine.\n\n{\n  "format": "university-os/v1",\n  "courses": [ … ]\n}'}
+              placeholder={'Paste the whole reply here. Extra text or ```json fences around it are fine.\n\n{\n  "format": "lifeos/v1",\n  "courses": [ … ]\n}'}
               className="w-full min-h-[180px] p-3 bg-surface-sunken border border-border-strong rounded-xs font-mono text-[12.5px] leading-relaxed text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent focus:shadow-[0_0_0_1px_var(--color-accent)]"
             />
           </div>

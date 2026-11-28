@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookOpenText,
+  CalendarClock,
   CalendarDays,
   ClipboardList,
   FolderSearch,
@@ -10,6 +11,7 @@ import {
   NotebookPen,
   Settings,
   Timer,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -33,6 +35,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { code: '01', label: 'Dashboard', title: "Today's Briefing", path: '/', icon: LayoutDashboard },
       { code: '02', label: 'Calendar', title: 'Temporal Scheduling', path: '/calendar', icon: CalendarDays },
+      { code: '12', label: 'Timetable', title: 'Class Timetable', path: '/timetable', icon: CalendarClock },
       { code: '03', label: 'Courses', title: 'Academic Records', path: '/courses', icon: BookOpenText },
       { code: '04', label: 'Gradebook', title: 'Academic Ledger', path: '/gradebook', icon: NotebookPen },
       { code: '10', label: 'Transcript', title: 'Transcript', path: '/semesters', icon: GraduationCap },
@@ -44,6 +47,7 @@ export const navGroups: NavGroup[] = [
       { code: '05', label: 'Tasks', title: 'Work Queue', path: '/tasks', icon: ClipboardList },
       { code: '06', label: 'Habits', title: 'Daily Protocol', path: '/habits', icon: ListChecks },
       { code: '07', label: 'Study Sessions', title: 'Activity Log', path: '/study', icon: Timer },
+      { code: '11', label: 'Money', title: 'Treasury Ledger', path: '/money', icon: Wallet },
     ],
   },
   {

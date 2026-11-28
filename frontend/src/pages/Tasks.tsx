@@ -120,7 +120,7 @@ function timeAgo(iso: string, now: Date): string {
 
 type TasksView = 'list' | 'week' | 'course' | 'board'
 
-const VIEW_KEY = 'university-os:tasks-view'
+const VIEW_KEY = 'lifeos:tasks-view'
 const VIEWS: { id: TasksView; label: string }[] = [
   { id: 'list', label: 'List' },
   { id: 'week', label: 'Next 7 days' },

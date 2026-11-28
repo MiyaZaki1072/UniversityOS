@@ -1,10 +1,10 @@
 > **Status (Nov 2026):** approved direction with one change — the app uses a **single dark-brown theme** (no light theme, no theme toggle). The tokens in `frontend/src/styles/tokens.css` are the source of truth for colors; Section 3 below is the original brief.
 
-# University OS — TVA-Inspired UI/UX Design Direction
+# LifeOS — TVA-Inspired UI/UX Design Direction
 
 ## 1. Design Vision
 
-I want University OS to have a visual identity heavily inspired by the **Time Variance Authority (TVA) interiors and production design from Marvel's Loki, particularly the Season 1 and Season 2 TVA aesthetic.**
+I want LifeOS to have a visual identity heavily inspired by the **Time Variance Authority (TVA) interiors and production design from Marvel's Loki, particularly the Season 1 and Season 2 TVA aesthetic.**
 
 The intended visual direction is:
 
@@ -27,7 +27,7 @@ The most important concept is:
 
 **The UI should feel like you're working inside a retro-futuristic organization that manages time, records, and schedules. In this application, the things being managed are university life, semesters, grades, classes, and academic progress.**
 
-This is an aesthetic reference, not a request to reproduce copyrighted TVA logos, artwork, characters, or exact movie assets. Create an original University OS identity using the same visual principles.
+This is an aesthetic reference, not a request to reproduce copyrighted TVA logos, artwork, characters, or exact movie assets. Create an original LifeOS identity using the same visual principles.
 
 ---
 
@@ -186,7 +186,7 @@ The sidebar should feel like a department navigation panel inside an institution
 
 Possible branding:
 
-UNIVERSITY OS
+LIFEOS
 ACADEMIC RECORDS DIVISION
 
 Include:
@@ -722,7 +722,7 @@ Do not modify the Django backend or database as part of a frontend-only visual r
 
 Before implementation, provide:
 
-1. A short explanation of how the TVA design direction will be translated into University OS.
+1. A short explanation of how the TVA design direction will be translated into LifeOS.
 2. A proposed color palette.
 3. A typography system.
 4. An application layout proposal.
@@ -738,4 +738,4 @@ After the first dashboard implementation, summarize what was changed and let me 
 
 **Final design goal:**
 
-University OS should look like an academic department inside a retro-futuristic TVA headquarters — an organized, warm, authoritative 1960s–1970s institution that manages every detail of university life through an elegant administrative interface.
+LifeOS should look like an academic department inside a retro-futuristic TVA headquarters — an organized, warm, authoritative 1960s–1970s institution that manages every detail of university life through an elegant administrative interface.
