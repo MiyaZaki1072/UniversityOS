@@ -89,7 +89,7 @@ interface PomoState {
   pausedMs: number | null
 }
 
-const POMO_KEY = 'university-os:pomodoro'
+const POMO_KEY = 'lifeos:pomodoro'
 const POMO_IDLE: PomoState = { mode: 'timer', phase: 'focus', round: 1, endsAt: null, pausedMs: null }
 const POMO_LABEL: Record<PomoPhase, string> = { focus: 'Focus', short: 'Short break', long: 'Long break' }
 

@@ -116,7 +116,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "University OS API",
+    "TITLE": "LifeOS API",
     "DESCRIPTION": "Personal academic management API",
     "VERSION": "1.2.0",
     "SERVE_INCLUDE_SCHEMA": False,

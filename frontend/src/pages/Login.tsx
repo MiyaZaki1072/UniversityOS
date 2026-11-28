@@ -40,7 +40,7 @@ export function LoginPage() {
       <RecordCard className="w-full max-w-sm">
         <div className="flex items-center gap-3 px-5 h-14 border-b-2 border-border-strong">
           <Emblem size={26} />
-          <span className="font-display text-[14px] font-semibold tracking-[0.14em] text-ink">UNIVERSITY OS</span>
+          <span className="font-display text-[14px] font-semibold tracking-[0.14em] text-ink">LIFEOS</span>
         </div>
         {auth === 'checking' ? (
           <p className="p-6 text-sm text-ink-muted" aria-busy="true">

@@ -49,7 +49,7 @@ export function AppHeader({
         </button>
         <div className="lg:hidden flex shrink-0 items-center gap-2 text-ink">
           <Emblem size={24} />
-          <span className="font-display text-[14px] font-semibold tracking-[0.14em] whitespace-nowrap">UNIVERSITY OS</span>
+          <span className="font-display text-[14px] font-semibold tracking-[0.14em] whitespace-nowrap">LIFEOS</span>
         </div>
 
         {/* Desktop: breadcrumbs */}

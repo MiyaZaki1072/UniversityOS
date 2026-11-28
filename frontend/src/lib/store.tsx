@@ -65,7 +65,7 @@ const Ctx = createContext<AppData | null>(null)
 /* Server sync bookkeeping (kept next to the cached planner)           */
 /* ------------------------------------------------------------------ */
 
-const META_KEY = 'university-os:sync'
+const META_KEY = 'lifeos:sync'
 interface SyncMeta {
   /** Server version this device's copy is based on. */
   base: number

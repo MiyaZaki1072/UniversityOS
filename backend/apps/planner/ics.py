@@ -12,7 +12,7 @@ from icalendar import Calendar, Event
 
 TZ = ZoneInfo("Asia/Bangkok")
 UTC = ZoneInfo("UTC")
-UID_DOMAIN = "university-os"
+UID_DOMAIN = "lifeos"
 # Weekly classes without semester dates still need an end, so calendars don't repeat them forever.
 DEFAULT_WEEKS = 18
 
@@ -78,10 +78,10 @@ def build_calendar(data: Any, today: date | None = None) -> bytes:
     sem_end = _date(semester.get("end_date"))
 
     cal = Calendar()
-    cal.add("prodid", "-//University OS//Planner//EN")
+    cal.add("prodid", "-//LifeOS//Planner//EN")
     cal.add("version", "2.0")
     cal.add("calscale", "GREGORIAN")
-    cal.add("x-wr-calname", "University OS")
+    cal.add("x-wr-calname", "LifeOS")
     cal.add("x-wr-timezone", "Asia/Bangkok")
     cal.add("x-published-ttl", "PT1H")
 

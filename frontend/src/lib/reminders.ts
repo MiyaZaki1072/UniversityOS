@@ -16,8 +16,8 @@ export interface Reminder {
   location?: string | null
 }
 
-const FIRED_KEY = 'university-os:reminded'
-const SEEN_KEY = 'university-os:reminders-seen'
+const FIRED_KEY = 'lifeos:reminded'
+const SEEN_KEY = 'lifeos:reminders-seen'
 const KEEP = 200
 const TICK_MS = 30_000
 

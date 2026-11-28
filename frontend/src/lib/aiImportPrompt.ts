@@ -1,12 +1,12 @@
 /**
  * The prompt the user copies into any AI chat (ChatGPT, Claude, Gemini…), together with
  * their timetable / syllabus / screenshots. The AI answers with a JSON file in
- * University OS import format v1, which the Import dialog reads.
+ * LifeOS import format v1, which the Import dialog reads.
  * Keep in sync with docs/AI_IMPORT_GUIDE.md.
  */
 
 export const EXAMPLE_CONFIG = {
-  format: 'university-os/v1',
+  format: 'lifeos/v1',
   semester: {
     name: 'Semester 2 / 2026',
     academic_year: '2026/2027',
@@ -55,7 +55,7 @@ export const EXAMPLE_CONFIG = {
   notes: ['The syllabus does not say where the final exam is held.'],
 }
 
-export const AI_IMPORT_PROMPT = `You are helping me fill in my university planner app, "University OS".
+export const AI_IMPORT_PROMPT = `You are helping me fill in my university planner app, "LifeOS".
 I will give you my timetable, syllabus, course outline, screenshots or notes. Read them and reply with ONE JSON object in the format below, so I can import it.
 
 RULES
@@ -73,7 +73,7 @@ RULES
 
 FORMAT (fields marked optional can be left out)
 {
-  "format": "university-os/v1",
+  "format": "lifeos/v1",
   "semester": {                              // optional
     "name": "Semester 2 / 2026",
     "academic_year": "2026/2027",            // optional

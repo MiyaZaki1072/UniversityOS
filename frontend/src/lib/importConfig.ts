@@ -1,5 +1,5 @@
 /**
- * "University OS import format v1" — a JSON file an AI (ChatGPT, Claude, Gemini…)
+ * "LifeOS import format v1" — a JSON file an AI (ChatGPT, Claude, Gemini…)
  * writes from a syllabus, timetable or screenshot. This module cleans it up,
  * validates it and turns it into a plan the user can review before anything is saved.
  *
@@ -7,7 +7,8 @@
  * (see docs/AI_IMPORT_GUIDE.md); this copy exists so mistakes show up instantly.
  */
 
-export const IMPORT_FORMAT = 'university-os/v1'
+export const IMPORT_FORMAT = 'lifeos/v1'
+export const LEGACY_IMPORT_FORMATS = ['university-os/v1']
 const DEFAULT_OFFSET = '+07:00'
 
 /** Colors assigned to courses that arrive without one (match the app palette). */
@@ -255,7 +256,11 @@ export function parseImport(text: string, existingCodes: string[] = []): ParseRe
     return { plan: null, errors: c.errors, warnings: c.warnings }
   }
 
-  if (raw.format && raw.format !== IMPORT_FORMAT) {
+  if (
+    raw.format &&
+    raw.format !== IMPORT_FORMAT &&
+    !(typeof raw.format === 'string' && LEGACY_IMPORT_FORMATS.includes(raw.format))
+  ) {
     c.warn('format', `Expected "${IMPORT_FORMAT}", got "${str(raw.format)}". Trying anyway.`)
   }
 

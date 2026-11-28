@@ -141,7 +141,7 @@ def calendar_feed_ics(request: HttpRequest, token: str) -> HttpResponse:
     state = PlannerState.objects.filter(user=feed.user).first()
     body = build_calendar(state.data if state else {})
     response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
-    response["Content-Disposition"] = 'inline; filename="university-os.ics"'
+    response["Content-Disposition"] = 'inline; filename="lifeos.ics"'
     response["Cache-Control"] = "private, max-age=300"
     response["X-Robots-Tag"] = "noindex"
     return response

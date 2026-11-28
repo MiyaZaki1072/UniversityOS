@@ -1,4 +1,4 @@
-# University OS — Frontend
+# LifeOS — Frontend
 
 React + Vite + TypeScript + Tailwind CSS v4. TVA-inspired "Academic Records Division" design system, one dark-brown theme.
 
@@ -56,4 +56,4 @@ See [docs/AI_IMPORT_GUIDE.md](../docs/AI_IMPORT_GUIDE.md) for the user guide, th
 
 ## Backend notes
 
-The API contract is `../docs/university-os-spec.md` (v1.2). The dashboard uses the extended `/dashboard/summary/` response (Section 12.11) and the import dialog posts to `/imports/academic/` (Section 12.12).
+The API contract is `../docs/lifeos-spec.md` (v1.2). The dashboard uses the extended `/dashboard/summary/` response (Section 12.11) and the import dialog posts to `/imports/academic/` (Section 12.12).

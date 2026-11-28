@@ -1,4 +1,4 @@
-# Run University OS on ZimaOS
+# Run LifeOS on ZimaOS
 
 This puts the app on your ZimaOS box with a database, so your planner is **saved on the server** and is the same on your phone, laptop and PC. A copy of the database is also written to a backup file **every day**.
 

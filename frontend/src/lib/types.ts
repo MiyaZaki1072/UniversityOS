@@ -1,5 +1,5 @@
 /**
- * Types mirroring the University OS API (spec v1.1).
+ * Types mirroring the LifeOS API (spec v1.1).
  * Once the backend exists, replace these with types generated from
  * /api/schema/ via `openapi-typescript`.
  */

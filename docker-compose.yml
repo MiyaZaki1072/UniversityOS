@@ -1,4 +1,4 @@
-# University OS — production stack (db + backend + web + nightly backup).
+# LifeOS — production stack (db + backend + web + nightly backup).
 # Copy .env.example to .env, fill in the secrets, then: docker compose up -d --build
 # For local development use: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 

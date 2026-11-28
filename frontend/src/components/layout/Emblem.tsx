@@ -1,4 +1,4 @@
-/** Original University OS emblem: a seal with a horizon line and quarter-hour ticks. */
+/** Original LifeOS emblem: a seal with a horizon line and quarter-hour ticks. */
 export function Emblem({ size = 36, className = '' }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className={className}>
