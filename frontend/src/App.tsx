@@ -3,6 +3,7 @@ import { AppShell } from './components/layout/AppShell'
 import { DATA_MODE } from './lib/api'
 import { AppDataProvider, useAppData } from './lib/store'
 import { AnalyticsPage } from './pages/Analytics'
+import { CalendarPage } from './pages/Calendar'
 import { CourseDetailPage, CoursesPage } from './pages/Courses'
 import { Dashboard } from './pages/Dashboard'
 import { GradebookCoursePage, GradebookPage } from './pages/Gradebook'
@@ -37,7 +38,8 @@ function Gate() {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
-          <Route path="calendar" element={<TimetablePage />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="timetable" element={<TimetablePage />} />
           <Route path="courses" element={<CoursesPage />} />
           <Route path="courses/:id" element={<CourseDetailPage />} />
           <Route path="gradebook" element={<GradebookPage />} />
