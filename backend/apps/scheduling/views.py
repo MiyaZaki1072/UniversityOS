@@ -1,5 +1,7 @@
 """Calendar and event CRUD views (spec §3.4)."""
 
+from datetime import date
+
 from django.db import IntegrityError
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import (
@@ -14,7 +16,9 @@ from rest_framework.response import Response
 
 from common.mixins import OwnedQuerysetMixin
 from common.pagination import StandardPagination
+from common.timezone import user_tz
 
+from . import occurrences
 from .models import Calendar, Event
 from .serializers import CalendarSerializer, EventSerializer
 from .services import LastCalendarError, delete_calendar, ensure_default_calendar
@@ -129,3 +133,78 @@ class EventDetailView(OwnedQuerysetMixin, generics.RetrieveUpdateDestroyAPIView)
     queryset = Event.objects.select_related("calendar")
     serializer_class = EventSerializer
     http_method_names = ["get", "patch", "delete", "head", "options"]
+
+
+# --- occurrences (expanded) and single-occurrence edits --------------------------------------
+
+
+@extend_schema(
+    summary="Expanded occurrences in a date range",
+    parameters=[
+        OpenApiParameter("from", OpenApiTypes.DATE, required=True, description="First day"),
+        OpenApiParameter("to", OpenApiTypes.DATE, required=True, description="Day after the last"),
+        OpenApiParameter("include_hidden", OpenApiTypes.BOOL),
+    ],
+    responses={200: OpenApiTypes.OBJECT},
+)
+class OccurrenceListView(generics.GenericAPIView):
+    def get(self, request: Request) -> Response:
+        p = request.query_params
+        try:
+            first = date.fromisoformat((p.get("from") or "")[:10])
+            last = date.fromisoformat((p.get("to") or "")[:10])
+        except ValueError as exc:
+            raise serializers.ValidationError(
+                {"from": ["Give from and to as YYYY-MM-DD."]}
+            ) from exc
+        ensure_default_calendar(request.user)
+        data = occurrences.occurrences_for(
+            request.user, first, last, include_hidden=p.get("include_hidden") == "true"
+        )
+        return Response(data)
+
+
+OccurrenceEditSerializer = inline_serializer(
+    "OccurrenceEdit",
+    {
+        "original_start": serializers.CharField(),
+        "scope": serializers.ChoiceField(choices=["this", "following", "all"]),
+        "changes": serializers.DictField(required=False),
+    },
+)
+
+
+class EventOccurrenceView(OwnedQuerysetMixin, generics.GenericAPIView):
+    owner_path = "calendar__user"
+    queryset = Event.objects.select_related("calendar")
+
+    @extend_schema(
+        summary="Change one occurrence, this and following, or all",
+        request=OccurrenceEditSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, pk: int) -> Response:
+        event = self.get_object()
+        tz = user_tz(request.user)
+        scope = occurrences.validate_scope(request.data.get("scope"))
+        original = occurrences.parse_original(event, request.data.get("original_start"), tz)
+        changes = request.data.get("changes", {})
+        ctx = self.get_serializer_context()
+        if not event.rrule or scope == "all":
+            return Response(occurrences.edit_all(event, original, changes, tz, ctx))
+        if scope == "following":
+            return Response(occurrences.edit_following(event, original, changes, tz, ctx))
+        return Response(occurrences.edit_this(event, original, changes))
+
+    @extend_schema(
+        summary="Delete one occurrence, this and following, or all",
+        request=OccurrenceEditSerializer,
+        responses={204: None},
+    )
+    def delete(self, request: Request, pk: int) -> Response:
+        event = self.get_object()
+        tz = user_tz(request.user)
+        scope = occurrences.validate_scope(request.data.get("scope"))
+        original = occurrences.parse_original(event, request.data.get("original_start"), tz)
+        occurrences.delete_occurrence(event, original, scope, tz)
+        return Response(status=status.HTTP_204_NO_CONTENT)

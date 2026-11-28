@@ -4,6 +4,7 @@ The planner is user-supplied JSON, so every field is checked and bad entries are
 instead of failing the whole feed.
 """
 
+from collections.abc import Iterable
 from datetime import date, datetime, time, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -70,7 +71,7 @@ def _event(uid: str, summary: str, start: datetime, end: datetime, **extra: Any)
     return ev
 
 
-def build_calendar(data: Any, today: date | None = None) -> bytes:
+def build_calendar(data: Any, today: date | None = None, extra: Iterable = ()) -> bytes:
     data = _dict(data)
     today = today or datetime.now(tz=TZ).date()
     semester = _dict(data.get("semester"))
@@ -155,4 +156,6 @@ def build_calendar(data: Any, today: date | None = None) -> bytes:
         code = codes.get(t.get("course_id"), "")
         cal.add_component(_event(f"task-{t.get('id')}", f"Due: {_label(code, title)}", due, due))
 
+    for component in extra:
+        cal.add_component(component)
     return cal.to_ical()

@@ -11,7 +11,9 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .ics import build_calendar
+from apps.scheduling.occurrences import ics_components
+
+from .ics import UID_DOMAIN, build_calendar
 from .models import CalendarFeed, PlannerState
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -139,7 +141,8 @@ def calendar_feed_ics(request: HttpRequest, token: str) -> HttpResponse:
     if feed is None:
         raise Http404
     state = PlannerState.objects.filter(user=feed.user).first()
-    body = build_calendar(state.data if state else {})
+    personal = ics_components(feed.user, UID_DOMAIN)
+    body = build_calendar(state.data if state else {}, extra=personal)
     response = HttpResponse(body, content_type="text/calendar; charset=utf-8")
     response["Content-Disposition"] = 'inline; filename="lifeos.ics"'
     response["Cache-Control"] = "private, max-age=300"
